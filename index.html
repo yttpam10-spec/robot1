@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>บริษัทของเรา - เท็มเพจสีฟ้าสบายตา</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#eef6ff;           /* พื้นหลังฟ้าสบายตา */
+      --ink:#0f2a43;          /* สีตัวอักษรหลัก */
+      --muted:#5a7794;        /* สีรอง */
+      --card:#ffffff;         /* สีการ์ด */
+      --accent:#2f7dd1;       /* ปุ่มหลัก */
+      --accent-2:#56a3ff;     /* ไฮไลท์ */
+      --ring: #b6d7ff;        /* ขอบ focus */
+      --ok:#1eae72;           /* สีสำเร็จ */
+    }
+
+    *{ box-sizing:border-box }
+    html,body{ height:100%; margin:0 }
+    body{
+      font-family:"Noto Sans Thai", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 100% -10%, #dff0ff 0%, #eef6ff 50%, #eef6ff 100%),
+        linear-gradient(180deg, #f4faff 0%, #eef6ff 100%);
+      min-height:100dvh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* ====== โครงหลัก ====== */
+    .container{ width:min(100%,1100px); margin:0 auto; padding:24px 20px 64px }
+
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:12px 0 8px; position:sticky; top:0; z-index:10;
+      backdrop-filter:saturate(140%) blur(6px);
+    }
+
+    .brand{ display:flex; align-items:center; gap:12px; }
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background:linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow:0 8px 24px rgba(47,125,209,.35);
+      display:grid; place-items:center; color:white; font-weight:800;
+    }
+    .brand h1{ font-size:18px; margin:0; letter-spacing:.3px }
+    .muted{ color:var(--muted) }
+
+    .back-btn{
+      appearance:none; border:0; padding:10px 14px; border-radius:12px;
+      background:var(--card); color:var(--ink); font-weight:600; cursor:pointer;
+      display:flex; align-items:center; gap:8px; box-shadow:0 4px 16px rgba(28,75,120,.12);
+    }
+    .back-btn[hidden]{ display:none }
+    .back-btn:focus{ outline:3px solid var(--ring) }
+
+    /* ====== การ์ด/ส่วนแสดงผล ====== */
+    .hero{ display:grid; place-items:center; padding:48px 0 8px }
+    .panel{
+      width:min(920px, 100%); background:var(--card); border-radius:20px;
+      box-shadow:0 24px 60px rgba(21,69,117,.18);
+      padding:28px; overflow:hidden; position:relative;
+    }
+
+    .panel .title{ font-size:24px; margin:0 0 12px }
+    .panel .desc{ margin:0 0 24px; color:var(--muted) }
+
+    .cta{
+      --shadow: 0 16px 40px rgba(47,125,209,.35);
+      appearance:none; border:0; padding:16px 22px; border-radius:16px;
+      font-weight:800; letter-spacing:.3px; cursor:pointer; color:white;
+      background:linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow:var(--shadow); width:100%; max-width:360px; display:block; margin-inline:auto;
+      transition:transform .06s ease;
+    }
+    .cta:hover{ transform:translateY(-1px) }
+    .cta:active{ transform:translateY(0) scale(.98) }
+
+    /* ====== เมนูหน้า 2 ====== */
+    .grid{
+      display:grid; gap:16px; grid-template-columns:repeat(2, minmax(0,1fr));
+    }
+    @media (max-width:720px){ .grid{ grid-template-columns:1fr } }
+
+    .card{
+      background:var(--card); border-radius:18px; padding:18px; cursor:pointer;
+      box-shadow:0 12px 28px rgba(23,74,120,.12);
+      transition:transform .06s ease, box-shadow .2s ease;
+      display:flex; gap:14px; align-items:flex-start; min-height:108px;
+    }
+    .card:hover{ transform:translateY(-2px); box-shadow:0 16px 40px rgba(23,74,120,.18) }
+    .card .icon{
+      width:44px; height:44px; border-radius:12px; flex:0 0 44px; display:grid; place-items:center; color:#fff;
+      background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .card h3{ margin:2px 0 6px; font-size:18px }
+    .card p{ margin:0; color:var(--muted); font-size:14px; line-height:1.5 }
+
+    /* ====== เนื้อหาหน้าย่อย (dummy/stub) ====== */
+    .section{ display:none }
+    .section.active{ display:block }
+
+    .info{
+      background:var(--card); border-radius:18px; padding:18px; box-shadow:0 10px 30px rgba(23,74,120,.12);
+    }
+    .kpi{
+      display:flex; gap:12px; flex-wrap:wrap; margin:12px 0 4px
+    }
+    .pill{
+      padding:8px 12px; border-radius:999px; background:#e8f2ff; color:#18508e; font-size:13px; font-weight:700;
+    }
+
+    footer{ margin-top:auto; padding:22px 0 32px; text-align:center; color:var(--muted); font-size:13px }
+
+    /* Utility */
+    .space{ height:16px }
+    .space-lg{ height:28px }
+    .center{ text-align:center }
+    .hidden{ display:none !important }
+    a.btn{ text-decoration:none; color:inherit }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ===== Header ===== -->
+    <header aria-label="ส่วนหัวของเว็บไซต์">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">BR</div>
+        <div>
+          <h1>บริษัทของเรา</h1>
+          <div class="muted" style="font-size:13px">เท็มเพจสีฟ้าสบายตา ตัวอย่างเว็บไซต์ 2 หน้า + เมนู 4 หัวข้อ</div>
+        </div>
+      </div>
+      <button id="back" class="back-btn" hidden onclick="go('menu')" aria-label="ย้อนกลับไปหน้าเลือกเมนู">⟵ กลับ</button>
+    </header>
+
+    <!-- ===== หน้าหลัก (หน้าแรก) ===== -->
+    <main id="home" class="hero section active" aria-labelledby="home-title">
+      <div class="panel">
+        <h2 id="home-title" class="title">ยินดีต้อนรับสู่องค์กรของเรา</h2>
+        <p class="desc">เว็บตัวอย่างสำหรับนำไปต่อยอด ทำธีมโทนฟ้าสบายตา ใช้งานง่าย รองรับมือถือ</p>
+        <div class="space"></div>
+        <button class="cta" onclick="go('menu')" aria-label="เริ่มต้นเข้าสู่เมนูหลัก">เริ่มต้น</button>
+        <div class="space-lg"></div>
+        <div class="info">
+          <strong>หมายเหตุ:</strong> ปุ่ม “เริ่มต้น” จะพาไปหน้าเลือกเมนู 4 หัวข้อ (บริการหลังการขาย, สินค้า, รายละเอียดบริษัท, ติดตามสถานะสินค้า)
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== หน้าเลือกเมนู (หน้า 2) ===== -->
+    <section id="menu" class="section" aria-labelledby="menu-title">
+      <div class="panel">
+        <h2 id="menu-title" class="title">เลือกหัวข้อที่คุณต้องการ</h2>
+        <p class="desc">แตะการ์ดด้านล่างเพื่อเข้าสู่เนื้อหาที่เกี่ยวข้อง สามารถกดปุ่ม “กลับ” มุมขวาบนเพื่อย้อนมาเมนูนี้ได้ตลอด</p>
+        <div class="grid" role="list">
+          <article class="card" role="listitem" onclick="go('support')">
+            <div class="icon" aria-hidden="true">💬</div>
+            <div>
+              <h3>สามารถตอบโต้ติดต่อกับบริษัท (บริการหลังการขาย)</h3>
+              <p>ช่องทางแชต/ฟอร์มการติดต่อ แจ้งเคส รับคำแนะนำจากผู้เชี่ยวชาญ และติดตามผลการบริการ</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="go('products')">
+            <div class="icon" aria-hidden="true">🛒</div>
+            <div>
+              <h3>สินค้า & รายละเอียดสินค้า</h3>
+              <p>ดูรายการสินค้า คุณสมบัติ สเปก ราคา พร้อมลิงก์สั่งซื้อหรือขอใบเสนอราคา</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="go('about')">
+            <div class="icon" aria-hidden="true">🏢</div>
+            <div>
+              <h3>รายละเอียดบริษัท</h3>
+              <p>ข้อมูลบริษัท วิสัยทัศน์ พันธกิจ ทีมงาน และช่องทางติดต่อทางการ</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="go('tracking')">
+            <div class="icon" aria-hidden="true">📦</div>
+            <div>
+              <h3>ติดตามสถานะสินค้า</h3>
+              <p>กรอกเลขออเดอร์เพื่อตรวจสอบความคืบหน้าการจัดส่งแบบเรียลไทม์ (ตัวอย่างฟอร์ม)</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== หน้าย่อย: บริการหลังการขาย ===== -->
+    <section id="support" class="section" aria-labelledby="support-title">
+      <div class="panel">
+        <h2 id="support-title" class="title">บริการหลังการขาย</h2>
+        <p class="desc">ตัวอย่างแบบฟอร์มสำหรับส่งคำขอและโต้ตอบกับทีมสนับสนุน</p>
+        <form class="info" onsubmit="event.preventDefault(); alert('ส่งคำขอแล้ว ขอบคุณค่ะ/ครับ');">
+          <label>ชื่อ-นามสกุล<br/>
+            <input required placeholder="เช่น กชกร ใจดี" style="width:100%;padding:12px 14px;border:1px solid #d6e8ff;border-radius:12px;">
+          </label>
+          <div class="space"></div>
+          <label>อีเมลสำหรับติดต่อกลับ<br/>
+            <input type="email" required placeholder="you@example.com" style="width:100%;padding:12px 14px;border:1px solid #d6e8ff;border-radius:12px;">
+          </label>
+          <div class="space"></div>
+          <label>รายละเอียดปัญหา/คำขอ<br/>
+            <textarea required rows="5" placeholder="อธิบายอาการ ปัญหา หรือความต้องการของคุณ..." style="width:100%;padding:12px 14px;border:1px solid #d6e8ff;border-radius:12px;resize:vertical"></textarea>
+          </label>
+          <div class="space"></div>
+          <button class="cta" type="submit">ส่งคำขอ</button>
+          <div class="space"></div>
+          <div class="kpi">
+            <span class="pill">SLA ตอบกลับภายใน 24 ชม.</span>
+            <span class="pill">ช่องทาง Line OA / Email</span>
+            <span class="pill">ทีมผู้เชี่ยวชาญเฉพาะทาง</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== หน้าย่อย: สินค้า ===== -->
+    <section id="products" class="section" aria-labelledby="products-title">
+      <div class="panel">
+        <h2 id="products-title" class="title">สินค้า & รายละเอียดสินค้า</h2>
+        <p class="desc">ตัวอย่างการ์ดสินค้า สามารถดัดแปลงเป็นรายการจริงได้ในภายหลัง</p>
+        <div class="grid">
+          <div class="card" tabindex="0">
+            <div class="icon" aria-hidden="true">✨</div>
+            <div>
+              <h3>ผลิตภัณฑ์ A</h3>
+              <p>คุณสมบัติเด่น ประหยัดพลังงาน รับประกัน 1 ปี เหมาะสำหรับงานทั่วไป</p>
+            </div>
+          </div>
+          <div class="card" tabindex="0">
+            <div class="icon" aria-hidden="true">⚡</div>
+            <div>
+              <h3>ผลิตภัณฑ์ B</h3>
+              <p>ประสิทธิภาพสูง รองรับการใช้งานต่อเนื่อง มีศูนย์บริการครอบคลุม</p>
+            </div>
+          </div>
+          <div class="card" tabindex="0">
+            <div class="icon" aria-hidden="true">🧩</div>
+            <div>
+              <h3>อุปกรณ์เสริม</h3>
+              <p>เชื่อมต่อได้หลากหลาย ขยายการทำงานให้ครบเครื่อง พร้อมคู่มือ</p>
+            </div>
+          </div>
+          <div class="card" tabindex="0">
+            <div class="icon" aria-hidden="true">🔧</div>
+            <div>
+              <h3>บริการติดตั้ง</h3>
+              <p>ทีมงานมืออาชีพ นัดหมายตามสะดวก รับประกันงานติดตั้ง</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== หน้าย่อย: เกี่ยวกับบริษัท ===== -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="panel">
+        <h2 id="about-title" class="title">รายละเอียดบริษัท</h2>
+        <p class="desc">ภาพรวมสั้น ๆ เกี่ยวกับเรา</p>
+        <div class="info">
+          <p><strong>วิสัยทัศน์:</strong> มุ่งสร้างสรรค์โซลูชันที่ทำให้ชีวิตง่ายขึ้นและยั่งยืน</p>
+          <p><strong>พันธกิจ:</strong> พัฒนาผลิตภัณฑ์คุณภาพสูง บริการเป็นเลิศ และใส่ใจลูกค้า</p>
+          <p><strong>ช่องทางติดต่อ:</strong> 02-123-4567 • contact@example.com • Line OA: @ourbrand</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== หน้าย่อย: ติดตามสถานะสินค้า ===== -->
+    <section id="tracking" class="section" aria-labelledby="tracking-title">
+      <div class="panel">
+        <h2 id="tracking-title" class="title">ติดตามสถานะสินค้า</h2>
+        <p class="desc">กรอกเลขคำสั่งซื้อเพื่อตรวจสอบสถานะ (ตัวอย่างจำลอง)</p>
+        <form class="info" onsubmit="event.preventDefault(); mockTrack()">
+          <label>เลขคำสั่งซื้อ (เช่น ORD123456)<br/>
+            <input id="ord" required pattern="[A-Za-z0-9-]{6,}" placeholder="ORD123456" style="width:100%;padding:12px 14px;border:1px solid #d6e8ff;border-radius:12px;">
+          </label>
+          <div class="space"></div>
+          <button class="cta" type="submit">ตรวจสอบสถานะ</button>
+          <div class="space"></div>
+          <div id="track-result" class="info" style="display:none"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="y"></span> Our Brand. ตัวอย่างเท็มเพจเพื่อการศึกษา/ต่อยอด
+    </footer>
+  </div>
+
+  <script>
+    const sections = ["home","menu","support","products","about","tracking"];
+    const backBtn = document.getElementById('back');
+
+    function show(id){
+      sections.forEach(s => document.getElementById(s).classList.toggle('active', s===id));
+      // ปุ่มกลับ: แสดงเมื่อไม่ใช่หน้า home และไม่ใช่หน้า menu ของระดับ top? (ให้แสดงเสมอเมื่อไม่ใช่ home)
+      backBtn.hidden = (id === 'home');
+      // เก็บ hash ไว้สำหรับเปิดลิงก์ตรง
+      if (location.hash !== '#'+id) history.replaceState(null, '', '#'+id);
+    }
+
+    function go(id){ show(id); }
+
+    // เปิดตาม hash ถ้ามี (เช่น #menu หรือ #products)
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('y').textContent = new Date().getFullYear();
+      const hash = (location.hash||'').replace('#','');
+      if (sections.includes(hash)) show(hash); else show('home');
+    });
+
+    // ตัวอย่างผลลัพธ์ติดตามสถานะ (จำลอง)
+    function mockTrack(){
+      const el = document.getElementById('track-result');
+      const code = document.getElementById('ord').value.trim().toUpperCase();
+      const statuses = [
+        {label:'รับคำสั่งซื้อแล้ว', time:'วันนี้ 09:21'},
+        {label:'จัดเตรียมสินค้า', time:'วันนี้ 12:05'},
+        {label:'นำส่งให้ขนส่ง', time:'วันนี้ 16:40'},
+        {label:'กำลังขนส่ง', time:'พรุ่งนี้ ~12:00'},
+      ];
+      el.style.display='block';
+      el.innerHTML = `
+        <div class="kpi">
+          <span class="pill">ออเดอร์: ${code}</span>
+          <span class="pill" style="background:#e9fbf3;color:#0b6a46">สถานะล่าสุด: กำลังขนส่ง</span>
+        </div>
+        <ol style="margin:8px 0 0; padding-left:18px; line-height:1.8">
+          ${statuses.map(s=>`<li><strong>${s.label}</strong> — <span class="muted">${s.time}</span></li>`).join('')}
+        </ol>
+      `;
+    }
+  </script>
+</body>
+</html>
+
